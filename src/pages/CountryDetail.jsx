@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import PageContainer from '../components/PageContainer';
 import { getCountry, getWeather } from '../utils/api';
+import ForecastCard from '../components/ForecastCard';
 
 function CountryDetail() {
     const { code } = useParams();
@@ -30,13 +31,25 @@ function CountryDetail() {
             <p>Region: {country.region}</p>
             <p>Currency: {country.currency}</p>
 
-            <h3> 7-day Forecast</h3>
+            <h3> 7-day Forecast in {country.capital}</h3>
+            {weather && (
+                <div className="forecast-list">
+                    {weather.daily.time.map((date, index) => (
+                        <ForecastCard
+                            key={date}
+                            date={date}
+                            maxTemp={weather.daily.temperature_2m_max[index]}
+                            minTemp={weather.daily.temperature_2m_min[index]}
+                        />
+                    ))}
+                </div>
+            )}
             <p>WWeather from Open-Meteo</p>
 
             <button className="add-trip-button">Add to trip</button>
         </PageContainer>
     )
-}
+};
 
 export default CountryDetail;
 
