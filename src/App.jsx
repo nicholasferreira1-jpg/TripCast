@@ -9,6 +9,7 @@ import TripDetail from './pages/TripDetail';
 import Login from './pages/Login';
 import Admin from './pages/Admin';
 import Layout from './components/Layout';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="/trips/:tripId" element={<TripDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<NotFound/>} />
         </Routes>
         </Layout>
     </Router>
