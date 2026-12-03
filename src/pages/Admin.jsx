@@ -1,5 +1,3 @@
-import React from 'react'
-
 function Admin() {
   return (
     <main className="main-content">
@@ -19,6 +17,6 @@ function Admin() {
       
     </main>
   )
-}
+};
 
-export default Admin
+export default Admin;
