@@ -1,18 +1,31 @@
 import { useState, useEffect } from 'react';
 import SearchBar from '../components/SearchBar';
-import { countries } from '../utils/sampleData';
 import PageContainer from '../components/PageContainer';
 import CountryGrid from '../components/CountryGrid';
+import { getCountries } from '../services/countries';
+import LoadingSpinner from '../components/LoadingSpinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 function Explore() {
     const [countries, setCountries] = useState([]);
     const [searchText, setSearchText] = useState('');
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        async function fetchCountries() {
-            const data = await getCountries();
-            setCountries(data);
-    }
+        const fetchCountries = async () => {
+            try {
+                setLoading(true);
+                setError(null);
+                const data = await getCountries();
+                setCountries(data);
+            }   catch(err) {
+                setError('Failed to fetch countries. Please try again later.');
+                setCountries([]);
+            } finally {
+                setLoading(false);
+            }
+    };
         fetchCountries();
 }, []);
 
@@ -20,6 +33,22 @@ function Explore() {
         country.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase())
     );
 
+    if (loading) {
+        return (
+            <main className="main-content">
+                <LoadingSpinner />
+            </main>
+        );
+    }
+
+    if (error) {
+        return (
+            <main className="main-content">
+                <ErrorMessage message={error} />
+            </main>
+        );
+    }
+    
     return (
         <PageContainer title="Explore countries">
             <SearchBar

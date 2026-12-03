@@ -8,20 +8,40 @@ function CountryDetail() {
     const { code } = useParams();
     const [country, setCountry] = useState(null);
     const [weather, setWeather] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        async function fetchCountry() {
-            const countryData = await getCountry(code);
-            setCountry(countryData);
-
-            const weatherData = await getWeather(countryData.lat, countryData.lng);
-            setWeather(weatherData);
-        }
-        loadCountry();
+        const fetchCountry = async () => {
+            try {
+                setLoading(true);
+                setError(null);
+                const countryData = await getCountry(code);
+                setCountry(countryData);
+            }   catch (err) {
+                setError('Failed to fetch country details. Please try again later.');
+            }   finally {
+                setLoading(false);
+            };
+        };
+        fetchCountry();
     }, [code]);
 
-    if (!country) {
-        return null;
+    
+    if (loading) {
+        return (
+            <main className="main-content">
+                <LoadingSpinner />
+            </main>
+        );
+    }
+
+    if (error) {
+        return (
+            <main className="main-content">
+                <ErrorMessage message={error} />
+            </main>
+        );
     }
 
     return (
