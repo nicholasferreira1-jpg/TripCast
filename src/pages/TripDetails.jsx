@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { trips, countries } from '../utils/sampleData';
+import PageContainer from '../components/PageContainer';
 
 function TripDetails() {
     const { tripId } = useParams();
@@ -13,10 +14,7 @@ function TripDetails() {
         );
     }
     return (
-        <main className="main-content">
-            <div className="content-header">
-                <h2>Trip Details</h2>
-            </div>
+        <PageContainer title={trip.name}>
             {trip.stops.map((code, index) => {
                 const country = countries.find(c => c.code === code);
                 return (
@@ -26,7 +24,7 @@ function TripDetails() {
                     </div>
                 );
             })}
-        </main>
+        </PageContainer>
     )
 }
 

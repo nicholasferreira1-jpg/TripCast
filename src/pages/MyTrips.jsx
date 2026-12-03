@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import TripCard from '../components/TripCard';
 import { trips as sampleTrips } from '../utils/sampleData';
+import PageContainer from '../components/PageContainer';
 
 function MyTrips() {
     const [trips, setTrips] = useState(sampleTrips);
@@ -10,11 +11,7 @@ function MyTrips() {
     };
 
     return (
-        <main className="main-content">
-            <div className="content-header">
-                <h2>My Trips</h2>
-            </div>
-
+        <PageContainer title="My Trips">
             {trips.length === 0 ? (
                 <p>You don't have any trips yet.</p>
             ) : (
@@ -22,8 +19,7 @@ function MyTrips() {
                     <TripCard key={trip.id} trip={trip} onDelete={handleDelete} />
                 ))
             )}
-
-        </main>
+        </PageContainer>
     )
 };
 

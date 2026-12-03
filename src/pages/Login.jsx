@@ -10,11 +10,7 @@ function Login() {
     };
 
     return (
-        <main className="main-content">
-            <div className="content-header">
-                <h2>Login</h2>
-            </div>
-
+        <PageContainer title="Login">
             <form className="login-form" onSubmit={handleSubmit}>
                 <input
                     type="text"
@@ -30,8 +26,7 @@ function Login() {
                 />
                 <button type="submit">Log In</button>
             </form>
-
-        </main>
+        </PageContainer>
     )
 }
 

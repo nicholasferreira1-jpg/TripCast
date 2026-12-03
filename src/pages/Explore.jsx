@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import SearchBar from '../components/SearchBar';
-import CountryCard from '../components/CountryCard';
 import { countries } from '../utils/sampleData';
+import PageContainer from '../components/PageContainer';
+import CountryGrid from '../components/CountryGrid';
 
 function Explore() {
     const [searchText, setSearchText] = useState('');
@@ -11,23 +12,15 @@ function Explore() {
     );
 
     return (
-    <main className="main-content">
-        <div className="content-header">
-            <h2>Explore countries</h2>
-        </div>
-        <SearchBar
-            value={searchText}
-            onChange={setSearchText}
-            placeholder="Search by country name..."
+        <PageContainer title="Explore countries">
+            <SearchBar
+                value={searchText}
+                onChange={setSearchText}
+                placeholder="Search by country name..."
             />
-
-        <div className="country-grid">
-            {filteredCountries.map(country => (
-                <CountryCard key={country.code} country={country} />
-            ))}
-        </div>
-    </main>
-  )
+            <CountryGrid countries={filteredCountries} />
+        </PageContainer>
+    )
 };
 
 export default Explore;

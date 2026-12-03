@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { countries } from '../utils/sampleData';
+import PageContainer from '../components/PageContainer';
 
 function CountryDetail() {
     const { code } = useParams();
@@ -13,11 +14,7 @@ function CountryDetail() {
         )
     }
   return (
-    <main className="main-content">
-        <div className="content-header">
-            <h2>{country.name}</h2>
-        </div>
-
+    <PageContainer title={country.name}>
         <img src={country.flag} alt={`Flag of ${country.name}`} className="detail-flag" />
         <p>Capital: {country.capital}</p>
         <p>Region: {country.region}</p>
@@ -27,7 +24,7 @@ function CountryDetail() {
         <p>WWeather from Open-Meteo</p>
 
         <button className="add-trip-button">Add to trip</button>
-    </main>
+    </PageContainer>
   )
 }
 

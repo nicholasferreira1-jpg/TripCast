@@ -1,20 +1,13 @@
-import CountryCard from '../components/CountryCard';
+import CountryGrid from '../components/CountryGrid';
 import { countries } from '../utils/sampleData';
+import PageContainer from '../components/PageContainer';
 
 function Home({ contries }) {
     return (
-        <main className="main-content">
-            <div classname="content-header">
-                <h2>Plan your next trip</h2>
-            </div>
-
+        <PageContainer title="Plan your next trip">
             <h3>Featured destinations</h3>
-            <div className="card-grid">
-                {countries.map(country => (
-                    <CountryCard key={country.code} country={country} />
-                ))}
-            </div>
-        </main>
+            <CountryGrid countries={countries}/>        
+        </PageContainer>
 
     )
 }
