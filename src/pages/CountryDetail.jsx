@@ -3,6 +3,9 @@ import { useParams } from 'react-router-dom';
 import PageContainer from '../components/PageContainer';
 import { getCountry, getWeather } from '../utils/api';
 import ForecastCard from '../components/ForecastCard';
+import { useTrips } from '../contexts/TripsContext';
+import LoadingSpinner from '../components/LoadingSpinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 function CountryDetail() {
     const { code } = useParams();
@@ -10,9 +13,9 @@ function CountryDetail() {
     const [weather, setWeather] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-      const [selectedTripId, setSelectedTripId] = useState('');
-  const [message, setMessage] = useState('');
-  const { trips, addStop } = useTrips();
+    const [selectedTripId, setSelectedTripId] = useState('');
+    const [message, setMessage] = useState('');
+    const { trips, addStop } = useTrips();
 
     useEffect(() => {
         const fetchCountry = async () => {
@@ -21,24 +24,27 @@ function CountryDetail() {
                 setError(null);
                 const countryData = await getCountry(code);
                 setCountry(countryData);
-            }   catch (err) {
+
+                const weatherData = await getWeather(countryData.lat, countryData.lng);
+                setWeather(weatherData);
+            } catch (err) {
                 setError('Failed to fetch country details. Please try again later.');
-            }   finally {
+            } finally {
                 setLoading(false);
-            };
+            }
         };
         fetchCountry();
     }, [code]);
 
     const handleAddToTrip = () => {
-        if(!selectedTripId) {
+        if (!selectedTripId) {
             setMessage('Please choose a trip first.');
             return;
         }
         addStop(selectedTripId, country);
         setMessage(`${country.name} was added to your trip`);
     };
-    
+
     if (loading) {
         return (
             <main className="main-content">
@@ -80,7 +86,7 @@ function CountryDetail() {
             <div className='add-trip'>
                 <select value={selectedTripId} onChange={(e) => setSelectedTripId(e.target.value)}>
                     <option value="">Choose a trip</option>
-                    {trips.map(trip=> (
+                    {trips.map(trip => (
                         <option key={trip.id} value={trip.id}>{trip.name}</option>
                     ))}
                 </select>
