@@ -11,7 +11,7 @@ let countriesRequest = null;
 export function getCountries() {
   if (!countriesRequest) {
     countriesRequest = Promise.all([0, 100, 200].map(getCountriesPage))
-      .then(pages => pages.flat().map(formatCountry))
+            .then(pages => pages.flat().filter(country => country.codes.alpha_2).map(formatCountry))
       .catch(error => {
         countriesRequest = null;
         throw error;
