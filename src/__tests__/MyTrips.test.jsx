@@ -1,0 +1,42 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { TripsProvider } from '../contexts/TripsContext';
+import MyTrips from '../pages/MyTrips';
+
+describe('My Trips page - lists all trips from TripsContext and lets the user delete them', () => {
+    const renderMyTrips = () => {
+        render(
+            <TripsProvider>
+                <MemoryRouter>
+                    <MyTrips />
+                </MemoryRouter>
+            </TripsProvider>
+        );
+    };
+
+    test('shows every trip from TripsContext', () => {
+        renderMyTrips();
+
+        expect(screen.getByText('Brazil and Peru')).toBeInTheDocument();
+        expect(screen.getByText('Summer in Europe')).toBeInTheDocument();
+    });
+
+    test('removes a trip from the page when its Delete button is clicked', () => {
+        renderMyTrips();
+        expect(screen.getByText('Brazil and Peru')).toBeInTheDocument();
+
+        fireEvent.click(screen.getAllByText('Delete')[0]);
+
+        expect(screen.queryByText('Brazil and Peru')).not.toBeInTheDocument();
+        expect(screen.getByText('Summer in Europe')).toBeInTheDocument();
+    });
+
+    test('shows a message when there are no trips left', () => {
+        renderMyTrips();
+
+        fireEvent.click(screen.getAllByText('Delete')[0]);
+        fireEvent.click(screen.getAllByText('Delete')[0]);
+
+        expect(screen.getByText("You don't have any trips yet.")).toBeInTheDocument();
+    });
+});

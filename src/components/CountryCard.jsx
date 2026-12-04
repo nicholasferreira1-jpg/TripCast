@@ -6,7 +6,7 @@ function CountryCard({ country }) {
       <img src={country.flag} alt={`Flag of ${country.name}`} className="country-flag" />
       <div className="country-info">
         <h3>{country.name}</h3>
-        <p>{country.region} · {country.capital}</p>
+        <p>{country.region} - {country.capital}</p>
       </div>
     </Link>
   );
