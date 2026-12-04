@@ -75,4 +75,3 @@ function formatCountry(country) {
   };
 }
 
-console.log('API key:', import.meta.env.VITE_RESTCOUNTRIES_KEY);
