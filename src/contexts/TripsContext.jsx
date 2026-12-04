@@ -25,7 +25,7 @@ export function TripsProvider({children}) {
     const addStop = (tripId, country) => {
         setTrips(trips.map( trip =>
             trip.id === tripId && !trip.stops.some(stop => stop.code === country.code) 
-            ? {...trip, stops: [...trips.stops, { code: country.code, name: country.name}] }
+            ? {...trip, stops: [...trip.stops, { code: country.code, name: country.name}] }
             :trip
         ));
     };
