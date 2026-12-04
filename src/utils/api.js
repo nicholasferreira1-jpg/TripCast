@@ -3,15 +3,14 @@ const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
 const API_KEY = import.meta.env.VITE_RESTCOUNTRIES_KEY;
 const FIELDS = 'names.common,codes.alpha_2,flag.url_png,region,capitals,currencies';
 
-
-// Get countries from REST Countries
+// Saves the countries request so we only call the API once per visit
 let countriesRequest = null;
 
 // Get all countries from REST Countries (3 pages of 100)
 export function getCountries() {
   if (!countriesRequest) {
     countriesRequest = Promise.all([0, 100, 200].map(getCountriesPage))
-            .then(pages => pages.flat().filter(country => country.codes.alpha_2).map(formatCountry))
+      .then(pages => pages.flat().filter(country => country.codes.alpha_2).map(formatCountry))
       .catch(error => {
         countriesRequest = null;
         throw error;
@@ -20,9 +19,11 @@ export function getCountries() {
   return countriesRequest;
 }
 
-// Get one page of countries (the free plan allows 100 at a time)
 async function getCountriesPage(offset) {
-  const response = await fetch(`${COUNTRIES_URL}?limit=100&offset=${offset}&response_fields=${FIELDS}&api-key=${API_KEY}`);
+  const response = await fetch(`${COUNTRIES_URL}?limit=100&offset=${offset}&response_fields=${FIELDS}`, {
+    headers: { Authorization: `Bearer ${API_KEY}` },
+    referrerPolicy: 'no-referrer',
+  });
 
   if (!response.ok) {
     throw new Error('Could not load countries');
@@ -32,10 +33,10 @@ async function getCountriesPage(offset) {
   return data.data.objects;
 }
 
-// Get one country by its 2-letter code (example: BR)
 export async function getCountry(code) {
   const response = await fetch(`${COUNTRIES_URL}/codes.alpha_2/${code}?response_fields=${FIELDS}`, {
     headers: { Authorization: `Bearer ${API_KEY}` },
+    referrerPolicy: 'no-referrer',
   });
 
   if (!response.ok) {
@@ -46,7 +47,7 @@ export async function getCountry(code) {
   return formatCountry(data.data.objects[0]);
 }
 
-// Get the 7-day forecast from Open-Meteo (no key needed)
+
 export async function getWeather(lat, lng) {
   const response = await fetch(
     `${WEATHER_URL}?latitude=${lat}&longitude=${lng}&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=auto`
@@ -74,4 +75,3 @@ function formatCountry(country) {
     currency: currency ? `${currency.name} (${currency.symbol})` : 'None',
   };
 }
-
