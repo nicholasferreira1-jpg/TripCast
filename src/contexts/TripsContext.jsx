@@ -15,17 +15,17 @@ export function useTrips() {
 export function TripsProvider({children}) {
     const [trips, setTrips] = useState(sampleTrips);
 
-    const delteTrip = (id) => {
+    const deleteTrip = (id) => {
         setTrips(trips.filter(trip => trip.id !== id));
     };
 
     // Goes through each trip and builds a new list
     // if statement checking if is the correct trip and if the country is already on the list
     // if all pass, it saves a new list with the new trip added
-    const addStop = (tripId, countryCode) => {
+    const addStop = (tripId, country) => {
         setTrips(trips.map( trip =>
-            trip.id === tripId && !trip.stops.includes(countryCode) 
-            ? {...trip, stops: [...trips.stops,countryCode] }
+            trip.id === tripId && !trip.stops.some(stop => stop.code === country.code) 
+            ? {...trip, stops: [...trips.stops, { code: country.code, name: country.name}] }
             :trip
         ));
     };

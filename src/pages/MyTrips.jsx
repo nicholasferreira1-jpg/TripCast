@@ -2,13 +2,10 @@ import { useState } from 'react';
 import TripCard from '../components/TripCard';
 import { trips as sampleTrips } from '../utils/sampleData';
 import PageContainer from '../components/PageContainer';
+import { useTrips } from '../contexts/TripsContext';
 
 function MyTrips() {
-    const [trips, setTrips] = useState(sampleTrips);
-
-    const handleDelete = (id) => {
-        setTrips(trips.filter(trip => trip.id !== id));
-    };
+    const [trips, setTrips] = useTrips();
 
     return (
         <PageContainer title="My Trips">

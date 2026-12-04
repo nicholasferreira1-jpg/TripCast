@@ -7,6 +7,19 @@ export const countries = [
 ];
 
 export const trips = [
-  { id: '1', name: 'Brazil and Peru', stops: ['BR', 'PE'] },
-  { id: '2', name: 'Summer in Europe', stops: ['FR'] },
+  { 
+    id: '1',
+    name: 'Brazil and Peru', 
+    stops: [ 
+      { code:'BR', name: Brazil},
+      { code:'PE', name: Peru},
+    ],
+  },
+  { 
+    id: '2', 
+    name: 'Summer in Europe', 
+    stops: [
+      { code:'FR', name: France }
+    ] 
+  },
 ];

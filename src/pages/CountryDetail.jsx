@@ -10,6 +10,9 @@ function CountryDetail() {
     const [weather, setWeather] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+      const [selectedTripId, setSelectedTripId] = useState('');
+  const [message, setMessage] = useState('');
+  const { trips, addStop } = useTrips();
 
     useEffect(() => {
         const fetchCountry = async () => {
@@ -27,6 +30,14 @@ function CountryDetail() {
         fetchCountry();
     }, [code]);
 
+    const handleAddToTrip = () => {
+        if(!selectedTripId) {
+            setMessage('Please choose a trip first.');
+            return;
+        }
+        addStop(selectedTripId, country);
+        setMessage(`${country.name} was added to your trip`);
+    };
     
     if (loading) {
         return (
@@ -51,7 +62,7 @@ function CountryDetail() {
             <p>Region: {country.region}</p>
             <p>Currency: {country.currency}</p>
 
-            <h3> 7-day Forecast in {country.capital}</h3>
+            <h3>7-day Forecast in {country.capital}</h3>
             {weather && (
                 <div className="forecast-list">
                     {weather.daily.time.map((date, index) => (
@@ -64,9 +75,18 @@ function CountryDetail() {
                     ))}
                 </div>
             )}
-            <p>WWeather from Open-Meteo</p>
+            <p>Weather from Open-Meteo</p>
 
-            <button className="add-trip-button">Add to trip</button>
+            <div className='add-trip'>
+                <select value={selectedTripId} onChange={(e) => setSelectedTripId(e.target.value)}>
+                    <option value="">Choose a trip</option>
+                    {trips.map(trip=> (
+                        <option key={trip.id} value={trip.id}>{trip.name}</option>
+                    ))}
+                </select>
+                <button className="add-trip-button" onClick={handleAddToTrip}>Add to trip</button>
+                {message && <p className='add-trip-message'>{message}</p>}
+            </div>
         </PageContainer>
     )
 };
