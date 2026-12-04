@@ -10,9 +10,11 @@ import Login from './pages/Login';
 import Admin from './pages/Admin';
 import Layout from './components/Layout';
 import NotFound from './pages/NotFound';
+import { TripsProvider } from './contexts/TripsContext';
 
 function App() {
   return (
+    <TripsProvider>
     <Router>
         <Layout>
         <Routes>
@@ -27,6 +29,7 @@ function App() {
         </Routes>
         </Layout>
     </Router>
+    </TripsProvider>
   )
 }
 
