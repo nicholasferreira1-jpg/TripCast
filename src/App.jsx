@@ -9,6 +9,7 @@ import Admin from './pages/Admin';
 import Layout from './components/Layout';
 import NotFound from './pages/NotFound';
 import { TripsProvider } from './contexts/TripsContext';
+import './App.css';
 
 function App() {
   return (

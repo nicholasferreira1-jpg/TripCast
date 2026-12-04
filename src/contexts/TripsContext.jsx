@@ -1,7 +1,7 @@
-import { createContect, useContext, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { trips as sampleTrips } from "../utils/sampleData";
 
-const TripsContext = createContect(null);
+const TripsContext = createContext(null);
 
 export function useTrips() {
     const context = useContext(TripsContext);

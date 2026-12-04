@@ -1,21 +1,35 @@
-const COUNTRIES_URL = 'https://api.restcountries.com/countries/v5';
+const COUNTRIES_URL = '/restcountries/countries/v5';
 const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
 const API_KEY = import.meta.env.VITE_RESTCOUNTRIES_KEY;
 const FIELDS = 'names.common,codes.alpha_2,flag.url_png,region,capitals,currencies';
 
 
 // Get countries from REST Countries
-export async function getCountries() {
-  const response = await fetch(`${COUNTRIES_URL}?limit=100&response_fields=${FIELDS}`, {
-    headers: { Authorization: `Bearer ${API_KEY}` },
-  });
+let countriesRequest = null;
+
+// Get all countries from REST Countries (3 pages of 100)
+export function getCountries() {
+  if (!countriesRequest) {
+    countriesRequest = Promise.all([0, 100, 200].map(getCountriesPage))
+      .then(pages => pages.flat().map(formatCountry))
+      .catch(error => {
+        countriesRequest = null;
+        throw error;
+      });
+  }
+  return countriesRequest;
+}
+
+// Get one page of countries (the free plan allows 100 at a time)
+async function getCountriesPage(offset) {
+  const response = await fetch(`${COUNTRIES_URL}?limit=100&offset=${offset}&response_fields=${FIELDS}&api-key=${API_KEY}`);
 
   if (!response.ok) {
     throw new Error('Could not load countries');
   }
 
   const data = await response.json();
-  return data.data.objects.map(formatCountry);
+  return data.data.objects;
 }
 
 // Get one country by its 2-letter code (example: BR)
@@ -60,3 +74,5 @@ function formatCountry(country) {
     currency: currency ? `${currency.name} (${currency.symbol})` : 'None',
   };
 }
+
+console.log('API key:', import.meta.env.VITE_RESTCOUNTRIES_KEY);

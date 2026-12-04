@@ -11,15 +11,15 @@ export const trips = [
     id: '1',
     name: 'Brazil and Peru', 
     stops: [ 
-      { code:'BR', name: Brazil},
-      { code:'PE', name: Peru},
+      { code:'BR', name: "Brazil"},
+      { code:'PE', name: "Peru"},
     ],
   },
   { 
     id: '2', 
     name: 'Summer in Europe', 
     stops: [
-      { code:'FR', name: France }
+      { code:'FR', name: "France" }
     ] 
   },
 ];

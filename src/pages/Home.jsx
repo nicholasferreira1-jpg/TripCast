@@ -1,7 +1,9 @@
 import CountryGrid from '../components/CountryGrid';
 import PageContainer from '../components/PageContainer';
 import { useState, useEffect } from 'react';
-
+import LoadingSpinner from '../components/LoadingSpinner';
+import ErrorMessage from '../components/ErrorMessage';
+import { getCountries } from '../utils/api';
 
 const FeatureCodes = ['BR','PE', 'FR', 'JP'];
 
@@ -48,7 +50,7 @@ function Home() {
     return (
         <PageContainer title="Plan your next trip">
             <h3>Featured destinations</h3>
-            <CountryGrid countries={countries}/>        
+            <CountryGrid countries={featured}/>        
         </PageContainer>
 
     )
