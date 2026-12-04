@@ -3,22 +3,6 @@ const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
 const API_KEY = import.meta.env.VITE_RESTCOUNTRIES_KEY;
 const FIELDS = 'names.common,codes.alpha_2,flag.url_png,region,capitals,currencies';
 
-// Turn the API format into the simple shape our components use
-function formatCountry(country) {
-  const capital = country.capitals?.[0];
-  const currency = country.currencies?.[0];
-
-  return {
-    code: country.codes.alpha_2,
-    name: country.names.common,
-    flag: country.flag.url_png,
-    region: country.region,
-    capital: capital ? capital.name : 'None',
-    lat: capital?.coordinates.lat,
-    lng: capital?.coordinates.lng,
-    currency: currency ? `${currency.name} (${currency.symbol})` : 'None',
-  };
-}
 
 // Get countries from REST Countries
 export async function getCountries() {

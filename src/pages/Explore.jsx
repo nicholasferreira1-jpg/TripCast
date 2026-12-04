@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import SearchBar from '../components/SearchBar';
 import PageContainer from '../components/PageContainer';
 import CountryGrid from '../components/CountryGrid';
-import { getCountries } from '../services/countries';
+import { getCountries } from '../utils/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 
@@ -48,7 +48,7 @@ function Explore() {
             </main>
         );
     }
-    
+
     return (
         <PageContainer title="Explore countries">
             <SearchBar

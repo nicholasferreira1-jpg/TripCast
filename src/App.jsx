@@ -1,11 +1,9 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Header from './components/Header';
-import Footer from './components/Footer';
 import Home from './pages/Home';
 import Explore from './pages/Explore';
 import CountryDetail from './pages/CountryDetail';
 import MyTrips from './pages/MyTrips';
-import TripDetail from './pages/TripDetail';
+import TripDetail from './pages/TripDetails';
 import Login from './pages/Login';
 import Admin from './pages/Admin';
 import Layout from './components/Layout';
