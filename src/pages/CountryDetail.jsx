@@ -41,6 +41,15 @@ function CountryDetail() {
             setMessage('Please choose a trip first.');
             return;
         }
+
+        const trip = trip.find(t => t.id === selectedTripId);
+        const alreadyAdded = trip.stops.some(stop => stop.code === country.code);
+
+        if (alreadyAdded) {
+            setMessage(`${country.name} is already in ${trip.name}.`)
+            return;
+        }
+        
         addStop(selectedTripId, country);
         setMessage(`${country.name} was added to your trip`);
     };
