@@ -16,12 +16,14 @@ function CountryDetail() {
     const [selectedTripId, setSelectedTripId] = useState('');
     const [message, setMessage] = useState('');
     const { trips, addStop } = useTrips();
+    const [weatherError, setWeatherError] = useState(null);
 
     useEffect(() => {
         const fetchCountry = async () => {
             try {
                 setLoading(true);
                 setError(null);
+                setWeather(null);
                 const countryData = await getCountry(code);
                 setCountry(countryData);
 
@@ -36,6 +38,24 @@ function CountryDetail() {
         fetchCountry();
     }, [code]);
 
+    useEffect(() => {
+        if (!country) {
+            return;
+        }
+
+        const fetchWeather = async () => {
+            try {
+                setWeatherError(null);
+                const weatherData = await getWeather(country.lat, country.lng);
+                setWeather(weatherData);
+            } catch (err) {
+                setWeatherError('The forecst is not available right now.');
+                setWeather(null);
+            }
+        };
+        fetchWeather();
+    }, [country]);
+
     const handleAddToTrip = () => {
         if (!selectedTripId) {
             setMessage('Please choose a trip first.');
@@ -49,7 +69,7 @@ function CountryDetail() {
             setMessage(`${country.name} is already in ${trip.name}.`)
             return;
         }
-        
+
         addStop(selectedTripId, country);
         setMessage(`${country.name} was added to your trip`);
     };
@@ -78,6 +98,7 @@ function CountryDetail() {
             <p>Currency: {country.currency}</p>
 
             <h3>7-day Forecast in {country.capital}</h3>
+            {weatherError && <p className="weather-error">{weatherError}</p>}
             {weather && (
                 <div className="forecast-list">
                     {weather.daily.time.map((date, index) => (
