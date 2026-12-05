@@ -10,25 +10,29 @@ import Layout from './components/Layout';
 import NotFound from './pages/NotFound';
 import { TripsProvider } from './contexts/TripsContext';
 import './App.css';
+import { AuthProvider } from './contexts/AuthContext';
+
 
 function App() {
   return (
-    <TripsProvider>
-    <Router>
-        <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />          
-          <Route path="/explore" element={<Explore />} />
-          <Route path="/countries/:code" element={<CountryDetail />} />
-          <Route path="/trips" element={<MyTrips />} />
-          <Route path="/trips/:tripId" element={<TripDetail />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="*" element={<NotFound/>} />
-        </Routes>
-        </Layout>
-    </Router>
-    </TripsProvider>
+    <AuthProvider>
+      <TripsProvider>
+        <Router>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/explore" element={<Explore />} />
+              <Route path="/countries/:code" element={<CountryDetail />} />
+              <Route path="/trips" element={<MyTrips />} />
+              <Route path="/trips/:tripId" element={<TripDetail />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/admin" element={<Admin />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Layout>
+        </Router>
+      </TripsProvider>
+    </AuthProvider>
   )
 }
 
