@@ -2,6 +2,7 @@ import { useState } from 'react';
 import PageContainer from '../components/PageContainer';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { sanitizeInput } from '../utils/Sanitize';
 
 
 function Login() {
@@ -16,11 +17,13 @@ function Login() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if(!username.trim() || !password) {
+    const cleanUsername = sanitizeInput(username);
+
+    if(!cleanUsername || !password) {
         setError(' Please enter both username and password.')
         return; 
     }
-    const result = login(username.trim(), password);
+    const result = login(cleanUsername, password);
 
     if (!result.success) {
       setError(result.message);

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import PageContainer from '../components/PageContainer';
 import { useAuth } from '../contexts/AuthContext';
+import { sanitizeInput, isValidUsername } from '../utils/Sanitize';
 
 function Register() {
   const [username, setUsername] = useState('');
@@ -15,14 +16,21 @@ function Register() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    const cleanUsername = sanitizeInput(username);
+
     // Validation rules
-    if (!username.trim() || !password || !confirmPassword) {
+    if (!cleanUsername || !password || !confirmPassword) {
       setError('Please fill in all fields.');
       return;
     }
-    if (username.trim().length < 3) {
+    if (cleanUsername().length < 3) {
       setError('Username must be at least 3 characters.');
       return;
+    }
+
+    if (!isValidUsername(username.trim())) {
+      setError('Username can only use letters, numbers and underscores.')
+
     }
     if (password.length < 6) {
       setError('Password must be at least 6 characters.');
@@ -33,7 +41,7 @@ function Register() {
       return;
     }
 
-    const result = register(username.trim(), password);
+    const result = register(cleanUsername.trim(), password);
 
     if (!result.success) {
       setError(result.message);
