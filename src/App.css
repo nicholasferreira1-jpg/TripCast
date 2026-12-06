@@ -55,15 +55,46 @@ img {
   gap: 0.5rem 1rem;
 }
 
-.nav-link {
-  color: #444444;
-  text-decoration: none;
-  padding: 0.5rem 0;
+/* ========== Login / Logout in the header ========== */
+.auth-section {
+  display: flex;
+  align-items: center;
 }
 
-.nav-link:hover {
-  color: #1a1a1a;
-  text-decoration: underline;
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.username {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.admin-badge {
+  background-color: var(--teal);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+}
+
+.login-link,
+.logout-button {
+  color: var(--navy);
+  background-color: var(--sun);
+  border: none;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+}
+
+.login-link:hover,
+.logout-button:hover {
+  background-color: var(--sun-dark);
 }
 
 /*  Main content  */
@@ -419,3 +450,4 @@ button {
   color: var(--teal);
   font-weight: 600;
 }
+
