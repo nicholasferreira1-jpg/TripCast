@@ -1,4 +1,4 @@
-import { sanitizeInput, isValidUsername } from '../utils/Sanitize';
+import { sanitizeInput, isValidUsername } from '../utils/sanitize';
 
 // Tests for the security helpers in utils/sanitize.js.
 describe('Security helpers - clean user input and validate usernames to prevent XSS', () => {
