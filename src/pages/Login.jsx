@@ -3,6 +3,8 @@ import PageContainer from '../components/PageContainer';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { sanitizeInput } from '../utils/Sanitize';
+import { getCsrfToken, isValidCsrfToken } from '../utils/csrf';
+
 
 
 function Login() {
@@ -13,9 +15,16 @@ function Login() {
     const { login } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
+    const [csrfToken] = useState(getCsrfToken);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const formToken = e.target.elements.csrfToken.value;
+    if (!isValidCsrfToken(formToken)) {
+      setError('Your session has expired. Please refresh the page and try again.');
+      return;
+    }
 
     const cleanUsername = sanitizeInput(username);
 
@@ -43,7 +52,8 @@ function Login() {
         <PageContainer title="Login">
             <form className="login-form" onSubmit={handleSubmit} noValidate>
                 {error && <p className="form-error">{error}</p>}
-                {success && <p className="form-success">{success}</p>}                
+                {success && <p className="form-success">{success}</p>}        
+                <input type="hidden" name="csrfToken" value={csrfToken} />        
                 <input
                     id="username"
                     type="text"

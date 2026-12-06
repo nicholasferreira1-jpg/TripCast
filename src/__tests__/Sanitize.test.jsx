@@ -23,4 +23,4 @@ describe('Security helpers - clean user input and validate usernames to prevent 
         expect(isValidUsername('nick ferreira')).toBe(false);
         expect(isValidUsername('ab')).toBe(false);
     });
-});
+}); 

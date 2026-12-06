@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import PageContainer from '../components/PageContainer';
 import { useAuth } from '../contexts/AuthContext';
 import { sanitizeInput, isValidUsername } from '../utils/Sanitize';
+import { getCsrfToken, isValidCsrfToken } from '../utils/csrf';
+
 
 function Register() {
   const [username, setUsername] = useState('');
@@ -11,10 +13,18 @@ function Register() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const { register } = useAuth();
+  const [csrfToken] = useState(getCsrfToken);
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // CSRF check: the form must send back the token this page created
+    const formToken = e.target.elements.csrfToken.value;
+    if (!isValidCsrfToken(formToken)) {
+      setError('Your session has expired. Please refresh the page and try again.');
+      return;
+    }
 
     const cleanUsername = sanitizeInput(username);
 
@@ -59,6 +69,7 @@ function Register() {
         {error && <p className="form-error">{error}</p>}
         {success && <p className="form-success">{success}</p>}
 
+        <input type="hidden" name="csrfToken" value={csrfToken} />
         <label htmlFor="username">Username</label>
         <input
           id="username"
