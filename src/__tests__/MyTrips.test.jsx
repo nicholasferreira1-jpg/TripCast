@@ -49,4 +49,14 @@ describe('My Trips page - lists all trips from TripsContext and lets the user de
 
         expect(screen.getByText("You don't have any trips yet.")).toBeInTheDocument();
     });
+
+    test('creating a trip with the form adds it to the list (critical user flow)', () => {
+        renderMyTrips();
+
+        fireEvent.change(screen.getByLabelText('New trip name'), { target: { value: 'Weekend in Mexico' } });
+        fireEvent.click(screen.getByRole('button', { name: /Create trip/ }));
+
+        expect(screen.getByRole('heading', { name: 'Weekend in Mexico' })).toBeInTheDocument();
+        expect(screen.getByText('0 stops')).toBeInTheDocument();
+    });
 });
