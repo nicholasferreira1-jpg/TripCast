@@ -5,20 +5,28 @@ import TripDetail from '../pages/TripDetails';
 import NotFound from '../pages/NotFound';
 import Explore from '../pages/Explore';
 import { getCountries } from '../utils/api';
+import { AuthProvider } from '../contexts/AuthContext';
 
 vi.mock('../utils/api');
 
 // Tests for edge cases: unusual situations the app must still handle
 describe('Edge cases - missing trips, unknown URLs and searches with no results', () => {
     const renderTripPage = (tripId) => {
+        localStorage.clear();
+        const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+        const payload = btoa(JSON.stringify({ username: 'nick', role: 'traveler', exp: Date.now() + 60000 }));
+        localStorage.setItem('authToken', `${header}.${payload}.mock-signature`);
+
         render(
-            <TripsProvider>
-                <MemoryRouter initialEntries={[`/trips/${tripId}`]}>
-                    <Routes>
-                        <Route path="/trips/:tripId" element={<TripDetail />} />
-                    </Routes>
-                </MemoryRouter>
-            </TripsProvider>
+            <AuthProvider>
+                <TripsProvider>
+                    <MemoryRouter initialEntries={[`/trips/${tripId}`]}>
+                        <Routes>
+                            <Route path="/trips/:tripId" element={<TripDetail />} />
+                        </Routes>
+                    </MemoryRouter>
+                </TripsProvider>
+            </AuthProvider>
         );
     };
 

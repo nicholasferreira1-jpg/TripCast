@@ -1,13 +1,49 @@
 import { renderHook, act } from '@testing-library/react';
+import { AuthProvider } from '../contexts/AuthContext';
 import { TripsProvider, useTrips } from '../contexts/TripsContext';
 
-describe('TripsContext (global state) - stores trips and updates them with deleteTrip and addStop', () => {
-    const wrapper = ({ children }) => <TripsProvider>{children}</TripsProvider>;
+describe('TripsContext (global state) - stores each user\'s trips and updates them with createTrip, deleteTrip and addStop', () => {
+    const wrapper = ({ children }) => (
+        <AuthProvider>
+            <TripsProvider>{children}</TripsProvider>
+        </AuthProvider>
+    );
 
-    test('starts with the two sample trips', () => {
+    const logInAs = (username, role = 'traveler') => {
+        const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+        const payload = btoa(JSON.stringify({ username, role, exp: Date.now() + 60000 }));
+        localStorage.setItem('authToken', `${header}.${payload}.mock-signature`);
+    };
+
+    beforeEach(() => {
+        localStorage.clear();
+        logInAs('nick');
+    });
+
+    test('a new user starts with the two sample trips as examples', () => {
         const { result } = renderHook(() => useTrips(), { wrapper });
 
         expect(result.current.trips).toHaveLength(2);
+    });
+
+    test('a guest who is not logged in has no trips', () => {
+        localStorage.removeItem('authToken');
+
+        const { result } = renderHook(() => useTrips(), { wrapper });
+
+        expect(result.current.trips).toHaveLength(0);
+    });
+
+    test('createTrip adds a new empty trip with the given name', () => {
+        const { result } = renderHook(() => useTrips(), { wrapper });
+
+        act(() => {
+            result.current.createTrip('Weekend in Mexico');
+        });
+
+        expect(result.current.trips).toHaveLength(3);
+        const newTrip = result.current.trips.find(t => t.name === 'Weekend in Mexico');
+        expect(newTrip.stops).toEqual([]);
     });
 
     test('deleteTrip removes only the trip with the matching id', () => {
@@ -53,5 +89,28 @@ describe('TripsContext (global state) - stores trips and updates them with delet
 
         expect(result.current.trips).not.toBe(tripsBefore);
         expect(tripsBefore.find(t => t.id === '2').stops).toHaveLength(1);
+    });
+
+    test('saves trips in localStorage so they are still there after a refresh', () => {
+        const first = renderHook(() => useTrips(), { wrapper });
+        act(() => {
+            first.result.current.createTrip('Weekend in Mexico');
+        });
+
+        const { result } = renderHook(() => useTrips(), { wrapper });
+
+        expect(result.current.trips.some(t => t.name === 'Weekend in Mexico')).toBe(true);
+    });
+
+    test('each user only sees their own trips (user-scoped data)', () => {
+        const nick = renderHook(() => useTrips(), { wrapper });
+        act(() => {
+            nick.result.current.createTrip("Nick's secret trip");
+        });
+
+        logInAs('maria');
+        const { result } = renderHook(() => useTrips(), { wrapper });
+
+        expect(result.current.trips.some(t => t.name === "Nick's secret trip")).toBe(false);
     });
 });

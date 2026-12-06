@@ -1,18 +1,28 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { AuthProvider } from '../contexts/AuthContext';
 import { TripsProvider } from '../contexts/TripsContext';
 import MyTrips from '../pages/MyTrips';
 
 describe('My Trips page - lists all trips from TripsContext and lets the user delete them', () => {
     const renderMyTrips = () => {
         render(
-            <TripsProvider>
-                <MemoryRouter>
-                    <MyTrips />
-                </MemoryRouter>
-            </TripsProvider>
+            <AuthProvider>
+                <TripsProvider>
+                    <MemoryRouter>
+                        <MyTrips />
+                    </MemoryRouter>
+                </TripsProvider>
+            </AuthProvider>
         );
     };
+
+    beforeEach(() => {
+        localStorage.clear();
+        const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+        const payload = btoa(JSON.stringify({ username: 'nick', role: 'traveler', exp: Date.now() + 60000 }));
+        localStorage.setItem('authToken', `${header}.${payload}.mock-signature`);
+    });
 
     test('shows every trip from TripsContext', () => {
         renderMyTrips();
