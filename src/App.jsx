@@ -38,7 +38,7 @@ function App() {
                 } />
               <Route path="/login" element={<Login />} />
               <Route path="/admin" element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredRole="admin">
 ``                <Admin />
                 </ProtectedRoute>
                 } />
