@@ -11,6 +11,7 @@ import NotFound from './pages/NotFound';
 import { TripsProvider } from './contexts/TripsContext';
 import './App.css';
 import { AuthProvider } from './contexts/AuthContext';
+import Register from './pages/Register';
 
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
+              <Route path="/register" element={<Register />}/>
             </Routes>
           </Layout>
         </Router>

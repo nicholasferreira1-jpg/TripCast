@@ -1,34 +1,66 @@
 import { useState } from 'react';
 import PageContainer from '../components/PageContainer';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+
 
 function Login() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const [success, setSuccess] = useState('');
+    const { login } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        // Authentication will be added later
-    };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if(!username.trim() || !password) {
+        setError(' Please enter both username and password.')
+        return; 
+    }
+    const result = login(username.trim(), password);
+
+    if (!result.success) {
+      setError(result.message);
+      return;
+    }
+
+    // Show the success message, then go to the next page
+    setError('');
+    setSuccess(result.message);
+    setTimeout(() => navigate(from, { replace: true }), 1000);
+  };
+  }
+
+    
 
     return (
         <PageContainer title="Login">
-            <form className="login-form" onSubmit={handleSubmit}>
+            <form className="login-form" onSubmit={handleSubmit} noValidate>
+                {error && <p className="form-error">{error}</p>}
+                {success && <p className="form-success">{success}</p>}                
                 <input
+                    id="username"
                     type="text"
-                    placeholder="Username"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                 />
+                <label htmlFor='password'>Password</label>
                 <input
+                    id='password'
                     type="password"
-                    placeholder="Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />
                 <button type="submit">Log In</button>
+                <p className='form-link'>
+                    Don't have an account? <Link to='/register'>Sign up</Link>
+                </p>
             </form>
         </PageContainer>
-    )
-}
+    );
+
 
 export default Login;
