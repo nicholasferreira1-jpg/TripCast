@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
 import PageContainer from '../components/PageContainer';
-import { getCountry, getWeather } from '../utils/api';
 import ForecastCard from '../components/ForecastCard';
-import { useTrips } from '../contexts/TripsContext';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
+import { getCountry, getWeather } from '../utils/api';
+import { useTrips } from '../contexts/TripsContext';
+import { useAuth } from '../contexts/AuthContext';
 
 function CountryDetail() {
     const { code } = useParams();
@@ -14,12 +14,13 @@ function CountryDetail() {
     const [weather, setWeather] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [weatherError, setWeatherError] = useState(null);
     const [selectedTripId, setSelectedTripId] = useState('');
     const [message, setMessage] = useState('');
     const { trips, addStop } = useTrips();
-    const { isAuthenticed } = useAuth();
-    const [weatherError, setWeatherError] = useState(null);
+    const { isAuthenticated } = useAuth();
 
+    // Fetch the country details
     useEffect(() => {
         const fetchCountry = async () => {
             try {
@@ -28,18 +29,17 @@ function CountryDetail() {
                 setWeather(null);
                 const countryData = await getCountry(code);
                 setCountry(countryData);
-
-                const weatherData = await getWeather(countryData.lat, countryData.lng);
-                setWeather(weatherData);
             } catch (err) {
                 setError('Failed to fetch country details. Please try again later.');
             } finally {
                 setLoading(false);
             }
         };
+
         fetchCountry();
     }, [code]);
 
+    // Fetch the weather separately, after the country has loaded
     useEffect(() => {
         if (!country) {
             return;
@@ -51,10 +51,11 @@ function CountryDetail() {
                 const weatherData = await getWeather(country.lat, country.lng);
                 setWeather(weatherData);
             } catch (err) {
-                setWeatherError('The forecst is not available right now.');
+                setWeatherError('The forecast is not available right now. Please try again later.');
                 setWeather(null);
             }
         };
+
         fetchWeather();
     }, [country]);
 
@@ -64,16 +65,17 @@ function CountryDetail() {
             return;
         }
 
-        const trip = trip.find(t => t.id === selectedTripId);
+        // Check if this country is already a stop in the chosen trip
+        const trip = trips.find(t => t.id === selectedTripId);
         const alreadyAdded = trip.stops.some(stop => stop.code === country.code);
 
         if (alreadyAdded) {
-            setMessage(`${country.name} is already in ${trip.name}.`)
+            setMessage(`${country.name} is already in ${trip.name}.`);
             return;
         }
 
         addStop(selectedTripId, country);
-        setMessage(`${country.name} was added to your trip`);
+        setMessage(`${country.name} was added to ${trip.name}!`);
     };
 
     if (loading) {
@@ -115,8 +117,7 @@ function CountryDetail() {
             )}
             <p>Weather from Open-Meteo</p>
 
-            <div className='add-trip'>
-                {isAuthenticated ? (
+            {isAuthenticated ? (
                 <div className="add-trip">
                     <select value={selectedTripId} onChange={(e) => setSelectedTripId(e.target.value)}>
                         <option value="">Choose a trip</option>
@@ -132,10 +133,8 @@ function CountryDetail() {
                     <Link to="/login" state={{ from: `/countries/${code}` }}>Log in</Link> to add {country.name} to a trip.
                 </p>
             )}
-            </div>
         </PageContainer>
-    )
+    );
 };
 
 export default CountryDetail;
-
