@@ -6,6 +6,7 @@ import { sanitizeInput, isValidUsername } from '../utils/Sanitize';
 import { getCsrfToken, isValidCsrfToken } from '../utils/csrf';
 
 
+
 function Register() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -33,13 +34,14 @@ function Register() {
       setError('Please fill in all fields.');
       return;
     }
-    if (cleanUsername().length < 3) {
+    if (cleanUsername.length < 3) {
       setError('Username must be at least 3 characters.');
       return;
     }
 
     if (!isValidUsername(username.trim())) {
-      setError('Username can only use letters, numbers and underscores.')
+      setError('Username can only use letters, numbers and underscores.');
+      return;
 
     }
     if (password.length < 6) {

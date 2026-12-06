@@ -17,6 +17,14 @@ function createMockToken(user) {
   return `${header}.${payload}.mock-signature`;
 }
 
+function readToken(token) {
+  try {
+    return JSON.parse(atob(token.split('.')[1]));
+  } catch {
+    return null;
+  }
+}
+
 // Get every registered user (saved users + the default admin)
 function getUsers() {
   const savedUsers = JSON.parse(localStorage.getItem('users')) || [];
@@ -60,7 +68,7 @@ export function AuthProvider({ children }) {
     const account = getUsers().find(u => u.username === username && u.password === password);
 
     if (!account) {
-        return { success: 'false', message: 'Incorrect username or password.'}
+        return { success: false, message: 'Incorrect username or password.'}
     }
     
     const token = createMockToken(account);
