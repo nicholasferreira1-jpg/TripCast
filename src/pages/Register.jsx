@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import PageContainer from '../components/PageContainer';
 import { useAuth } from '../contexts/AuthContext';
-import { sanitizeInput, isValidUsername } from '../utils/Sanitize';
+import { sanitizeInput, isValidUsername } from '../utils/sanitize';
 import { getCsrfToken, isValidCsrfToken } from '../utils/csrf';
 
 

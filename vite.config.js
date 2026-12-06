@@ -22,5 +22,9 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/setupTests.js',
+    coverage: {
+      include: ['src/**'],
+      exclude: ['src/__tests__/**', 'src/main.jsx'],
+    },
   },
 });
