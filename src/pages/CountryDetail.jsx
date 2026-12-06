@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 import PageContainer from '../components/PageContainer';
 import { getCountry, getWeather } from '../utils/api';
 import ForecastCard from '../components/ForecastCard';
@@ -16,6 +17,7 @@ function CountryDetail() {
     const [selectedTripId, setSelectedTripId] = useState('');
     const [message, setMessage] = useState('');
     const { trips, addStop } = useTrips();
+    const { isAuthenticed } = useAuth();
     const [weatherError, setWeatherError] = useState(null);
 
     useEffect(() => {
@@ -114,14 +116,22 @@ function CountryDetail() {
             <p>Weather from Open-Meteo</p>
 
             <div className='add-trip'>
-                <select value={selectedTripId} onChange={(e) => setSelectedTripId(e.target.value)}>
-                    <option value="">Choose a trip</option>
-                    {trips.map(trip => (
-                        <option key={trip.id} value={trip.id}>{trip.name}</option>
-                    ))}
-                </select>
-                <button className="add-trip-button" onClick={handleAddToTrip}>Add to trip</button>
-                {message && <p className='add-trip-message'>{message}</p>}
+                {isAuthenticated ? (
+                <div className="add-trip">
+                    <select value={selectedTripId} onChange={(e) => setSelectedTripId(e.target.value)}>
+                        <option value="">Choose a trip</option>
+                        {trips.map(trip => (
+                            <option key={trip.id} value={trip.id}>{trip.name}</option>
+                        ))}
+                    </select>
+                    <button className="add-trip-button" onClick={handleAddToTrip}>+ Add to trip</button>
+                    {message && <p className="add-trip-message">{message}</p>}
+                </div>
+            ) : (
+                <p className="add-trip">
+                    <Link to="/login" state={{ from: `/countries/${code}` }}>Log in</Link> to add {country.name} to a trip.
+                </p>
+            )}
             </div>
         </PageContainer>
     )
