@@ -5,10 +5,12 @@ import CountryGrid from '../components/CountryGrid';
 import { getCountries } from '../utils/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
+import { useSearchParams } from 'react-router-dom';
 
 function Explore() {
     const [countries, setCountries] = useState([]);
-    const [searchText, setSearchText] = useState('');
+    const [searchParams] = useSearchParams();
+    const [searchText, setSearchText] = useState(searchParams.get('search') || '');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 

@@ -23,3 +23,9 @@ export const trips = [
     ] 
   },
 ];
+
+export const tips = [
+  { id: '1', title: 'Check the rainy season', text: 'Many tropical countries have a rainy season. Check the forecast for every stop before you book.' },
+  { id: '2', title: 'Pack in layers', text: 'Mountain cities like Cusco can be cold at night even when the days are warm.' },
+  { id: '3', title: 'Carry some local cash', text: 'Small shops and markets often do not take cards, so keep a little local currency with you.' },
+];
