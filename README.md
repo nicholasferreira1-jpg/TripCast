@@ -199,9 +199,9 @@ To deploy your own copy:
  
 | Desktop | Mobile |
 |---|---|
-| ![Home on desktop](screenshots/home-desktop.png) | ![Home on mobile](screenshots/home-mobile.png) |
-| ![Country detail on desktop](screenshots/country-desktop.png) | ![Country detail on mobile](screenshots/country-mobile.png) |
-| ![My Trips on desktop](screenshots/trips-desktop.png) | ![Log in on mobile](screenshots/login-mobile.png) |
+| ![Home on desktop](src/screenshots/HomePage.png) | ![Home on mobile](src/screenshots/HomePageMobile.png) |
+| ![Log In on desktop](src/screenshots/LogInPage.png) | ![Log In on mobile](src/screenshots/LogInPageMobile.png) |
+| ![My Trips on desktop](src/screenshots/MyTripsPage.png) | ![Log in on mobile](src/screenshots/MyTripsPageMobile.png) |
  
 ---
  
