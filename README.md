@@ -1,9 +1,9 @@
 # TripCast
 
-    TripCast is a travel planning single page application (SPA) built with Reaxt. It puts country facts, a live 7-day weather forecast and you own trip plans in one place, so you can plan a ,muti-country trip without jumping between websites. 
-    I built it after planning a trip to Brazil and Peru for Decemebr and January. Finding the best dates, checking the weather and building the itinerary meant using many different sites, notes and spreadsheets. TripsCast bring all of that together.
+TripCast is a travel planning single page application (SPA) built with Reaxt. It puts country facts, a live 7-day weather forecast and you own trip plans in one place, so you can plan a ,muti-country trip without jumping between websites. 
+I built it after planning a trip to Brazil and Peru for Decemebr and January. Finding the best dates, checking the weather and building the itinerary meant using many different sites, notes and spreadsheets. TripsCast bring all of that together.
 
-    Live site: tripcast-sand.vercel.app
+Live site: https://tripcast-sand.vercel.app
 
 ## Features
  
@@ -201,7 +201,7 @@ To deploy your own copy:
 |---|---|
 | ![Home on desktop](src/screenshots/HomePage.png) | ![Home on mobile](src/screenshots/HomePageMobile.png) |
 | ![Log In on desktop](src/screenshots/LogInPage.png) | ![Log In on mobile](src/screenshots/LogInPageMobile.png) |
-| ![My Trips on desktop](src/screenshots/MyTripsPage.png) | ![Log in on mobile](src/screenshots/MyTripsPageMobile.png) |
+| ![My Trips on desktop](src/screenshots/MyTripsPage.png) | ![My trips on mobile](src/screenshots/MyTripsPageMobile.png) |
  
 ---
  
