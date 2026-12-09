@@ -10,7 +10,7 @@ function Admin() {
 
         <section>
             <h3>Travel Tips</h3>
-            <p>Admins will add or delete travek tips here.</p>
+            <p>Admins will add or delete travel tips here.</p>
         </section> 
     </PageContainer>
   )
