@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 
+// Shows one country as a clickable card that links to its detail page.
 function CountryCard({ country, temperature }) {
   return (
     <Link to={`/countries/${country.code}`} className="country-card">

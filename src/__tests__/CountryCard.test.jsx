@@ -18,7 +18,7 @@ describe('CountryCard component - displays one country and links to its detail p
             </MemoryRouter>
         );
         expect(screen.getByText('Brazil')).toBeInTheDocument();
-        expect(screen.getByText('Americas - Brasília')).toBeInTheDocument();
+        expect(screen.getByText('Americas · Brasília')).toBeInTheDocument();
     });
 
     test('renders the flag image with descriptive alt text', () => {

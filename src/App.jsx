@@ -25,25 +25,24 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/explore" element={<Explore />} />
               <Route path="/countries/:code" element={<CountryDetail />} />
-              <Route path="/trips" element= {
+              <Route path="/trips" element={
                 <ProtectedRoute>
-                  <MyTrips/>
+                  <MyTrips />
                 </ProtectedRoute>
-                } 
+              }
               />
               <Route path="/trips/:tripId" element={
-                <ProtectedRoute>
-``                <TripDetail />
+                <ProtectedRoute>                <TripDetail />
                 </ProtectedRoute>
-                } />
+              } />
               <Route path="/login" element={<Login />} />
               <Route path="/admin" element={
                 <ProtectedRoute requiredRole="admin">
-``                <Admin />
+                  <Admin />
                 </ProtectedRoute>
-                } />
+              } />
               <Route path="*" element={<NotFound />} />
-              <Route path="/register" element={<Register />}/>
+              <Route path="/register" element={<Register />} />
             </Routes>
           </Layout>
         </Router>

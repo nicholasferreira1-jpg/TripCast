@@ -9,6 +9,7 @@ import { useSearchParams } from 'react-router-dom';
 
 function Explore() {
     const [countries, setCountries] = useState([]);
+
     const [searchParams] = useSearchParams();
     const [searchText, setSearchText] = useState(searchParams.get('search') || '');
     const [loading, setLoading] = useState(true);
@@ -21,15 +22,16 @@ function Explore() {
                 setError(null);
                 const data = await getCountries();
                 setCountries(data);
-            }   catch(err) {
+            } catch (err) {
                 setError('Failed to fetch countries. Please try again later.');
                 setCountries([]);
             } finally {
                 setLoading(false);
             }
-    };
+        };
+
         fetchCountries();
-}, []);
+    }, []);
 
     const filteredCountries = countries.filter(country =>
         country.name.toLocaleLowerCase().includes(searchText.toLocaleLowerCase())
@@ -60,7 +62,7 @@ function Explore() {
             />
             <CountryGrid countries={filteredCountries} />
         </PageContainer>
-    )
+    );
 };
 
 export default Explore;
